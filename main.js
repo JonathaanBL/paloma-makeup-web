@@ -16,11 +16,11 @@ window.listo = true;
 
 /* ---------- El estuche ----------
    La escena vive en tresd.js y solo se carga con tarjeta gráfica (clase "vivo", puesta en el <head>).
-   Sin ella queda la misma imagen en foto. f y lado: qué parte de cada foto se ve en el espejo. */
+   Sin ella queda la misma imagen en foto. f y lado: qué parte de cada foto se ve en el espejo; fin: hacia dónde se corre al entrar en él. */
 const TONOS = {
   lila: { rgb: [0.62, 0.48, 0.79], noche: '#22102e', foto: 'trabajo-smokey-lila', f: [0.52, 0.56], lado: 0.46, n: t('Smokey lila', 'Lilac Smokey') },
-  oro: { rgb: [0.79, 0.6, 0.25], noche: '#261708', foto: 'trabajo-glitter-dorado', f: [0.72, 0.36], lado: 0.56, n: t('Glitter dorado', 'Gold Glitter') },
-  rojo: { rgb: [0.68, 0.08, 0.17], noche: '#2a0710', foto: 'trabajo-rojo-clasico', f: [0.545, 0.4], lado: 0.5, n: t('Rojo clásico', 'Classic Red') },
+  oro: { rgb: [0.79, 0.6, 0.25], noche: '#261708', foto: 'trabajo-glitter-dorado', f: [0.72, 0.36], lado: 0.56, fin: [0, 0.1], n: t('Glitter dorado', 'Gold Glitter') },
+  rojo: { rgb: [0.68, 0.08, 0.17], noche: '#2a0710', foto: 'trabajo-rojo-clasico', f: [0.545, 0.4], lado: 0.5, fin: [-0.12, -0.27], n: t('Rojo clásico', 'Classic Red') },
   bronce: { rgb: [0.68, 0.37, 0.2], noche: '#28130a', foto: 'trabajo-bronce', f: [0.505, 0.455], lado: 0.52, n: t('Bronce cálido', 'Warm Bronze') },
 };
 const vivo = document.documentElement.classList.contains('vivo'), portada = $('.portada'), pista = $('.pista'), cierre = $('.cierre'), dice = $('.portada .dice'), mando = $('.mando');

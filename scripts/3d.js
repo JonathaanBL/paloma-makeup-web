@@ -82,10 +82,10 @@ float alt(vec2 u){float b=barr(u);return texture2D(E,u).r*.03*(1.-b*.85)+(n1(u*4
   const polvo = pon(new CircleGeometry(0.867, 96), polvoM, todo); polvo.rotation.x = -Math.PI / 2; polvo.position.y = 0.158; polvo.castShadow = false;
 
   // Espejo: el maquillaje aparece donde pasó la brocha
-  const espM = new ShaderMaterial({ uniforms: { ...U, F: { value: null }, Q: { value: [0, 0, 1, 1] }, V: { value: new Vector2() }, L: { value: 0 }, D: { value: new Color() } },
+  const espM = new ShaderMaterial({ uniforms: { ...U, F: { value: null }, Q: { value: [0, 0, 1, 1] }, V: { value: new Vector2() }, L: { value: 0 }, Z: { value: new Vector2() }, D: { value: new Color() } },
     vertexShader: 'varying vec2 vP;void main(){vP=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `varying vec2 vP;uniform sampler2D K,F;uniform vec4 Q;uniform vec2 V;uniform float L;uniform vec3 C,D;${RUIDO}
-void main(){vec2 u=vP;vec2 m=vec2(u.x,.42+u.y*.58);float b=max(max(barr(m),max(barr(m+vec2(.012,.045)),barr(m-vec2(.012,.045)))),L);vec2 q=vec2(Q.x+u.x*Q.z,Q.y+(1.-u.y)*Q.w);vec3 f=texture2D(F,vec2(q.x,1.-q.y)).rgb;
+    fragmentShader: `varying vec2 vP;uniform sampler2D K,F;uniform vec4 Q;uniform vec2 V,Z;uniform float L;uniform vec3 C,D;${RUIDO}
+void main(){vec2 u=vP;vec2 m=vec2(u.x,.42+u.y*.58);float b=max(max(barr(m),max(barr(m+vec2(.012,.045)),barr(m-vec2(.012,.045)))),L);vec2 w=u+Z*L;vec2 q=vec2(Q.x+w.x*Q.z,Q.y+(1.-w.y)*Q.w);vec3 f=texture2D(F,vec2(q.x,1.-q.y)).rgb;
 vec3 n=texture2D(F,vec2(q.x,1.-q.y),6.).rgb;float g=dot(n,vec3(.33));vec3 os=mix(D*.55,D*1.5,g)+.05*smoothstep(1.,.2,u.y);
 float bo=4.*b*(1.-b)*(1.-L);f=mix(f,f*(C*1.1+.4),bo*.5);
 vec3 c=mix(os,f,b);float d=(u.x*.8+u.y)-V.x;c+=.09*(1.-L)*(smoothstep(.0,.03,d-.92)*smoothstep(.0,.03,1.12-d)+.6*smoothstep(.0,.02,d-1.17)*smoothstep(.0,.02,1.22-d));
@@ -137,7 +137,7 @@ float o=smoothstep(.5,.455,length(u-.5));c*=mix(1.,.45+.55*o,1.-L);gl_FragColor=
     const as = W / H, dB = 0.84 / (tg * Math.hypot(1, as)); ejeB.copy(tmp).multiplyScalar(dB).add(miraB);
     const l = Math.pow(d, 1 - e) * Math.pow(dB, e), dir = ejeA.sub(miraA).normalize().lerp(tmp, e).normalize(); miraA.lerp(miraB, sua(lim(e * 1.25))); cam.position.copy(dir).multiplyScalar(l).add(miraA); cam.lookAt(miraA);
     const o = 1 - sua(lim(e * 1.25)); cam.aspect = as; cam.setViewOffset(W, H, (W / 2 - (caja.x + caja.w / 2)) * o, (H / 2 - (caja.y + caja.h / 2)) * o, W, H); cam.updateProjectionMatrix();
-    espM.uniforms.L.value = sua(lim((e - 0.45) / 0.45)); espM.uniforms.V.value.set(sx * 0.12 + e * 0.6, 0);
+    espM.uniforms.L.value = sua(lim((e - 0.45) / 0.45)); const [zx, zy] = tonos[cual].fin || [0, 0]; espM.uniforms.Z.value.set(zx, zy).multiplyScalar(as > 1 ? 1 : 0.55); espM.uniforms.V.value.set(sx * 0.12 + e * 0.6, 0);
   }
   function medir() { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; if (w !== W || Math.abs(h - H) > (movil ? 90 : 0)) { W = w; H = h; r.setSize(w, h, false); aire.material.uniforms.S.value = h * 0.075 * r.getPixelRatio(); } const a = hueco.getBoundingClientRect(), b = cv.getBoundingClientRect(); caja = { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; }
 
